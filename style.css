@@ -84,7 +84,6 @@ body { margin: 0; }
 
   width: 100%;
   min-height: 100vh;
-  background: var(--md-sys-color-surface);
   color: var(--md-sys-color-on-surface);
   font-family: 'Roboto', -apple-system, sans-serif;
 }
@@ -131,7 +130,7 @@ body { margin: 0; }
   padding: 0 16px;
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-small);
-  background: var(--md-sys-color-surface);
+  background: var(--glass-2);
   transition: border-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
               border-width var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
 }
@@ -177,7 +176,7 @@ body { margin: 0; }
   font-size: var(--md-sys-typescale-body-large-size);
   line-height: var(--md-sys-typescale-body-large-line-height);
   letter-spacing: var(--md-sys-typescale-body-large-tracking);
-  background: var(--md-sys-color-surface);
+  background: var(--glass-2);
   color: var(--md-sys-color-on-surface);
 }
 
@@ -211,7 +210,7 @@ body { margin: 0; }
   width: 100%;
   height: 4px;
   border-radius: var(--md-sys-shape-corner-full);
-  background: linear-gradient(to right, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) var(--range-progress, 50%), var(--md-sys-color-outline-variant) var(--range-progress, 50%), var(--md-sys-color-outline-variant) 100%);
+  background: linear-gradient(to right, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) var(--range-progress, 50%), var(--glass-line) var(--range-progress, 50%), var(--glass-line) 100%);
   outline: none;
   cursor: pointer;
   margin: 8px 0 4px;
@@ -238,7 +237,7 @@ body { margin: 0; }
 .md3-slider::-moz-range-track {
   height: 4px;
   border-radius: var(--md-sys-shape-corner-full);
-  background: linear-gradient(to right, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) var(--range-progress, 50%), var(--md-sys-color-outline-variant) var(--range-progress, 50%), var(--md-sys-color-outline-variant) 100%);
+  background: linear-gradient(to right, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) var(--range-progress, 50%), var(--glass-line) var(--range-progress, 50%), var(--glass-line) 100%);
 }
 .md3-slider:focus-visible {
   outline: 2px solid var(--md-sys-color-primary);
@@ -265,12 +264,12 @@ body { margin: 0; }
   font-size: var(--md-sys-typescale-label-large-size);
   line-height: var(--md-sys-typescale-label-large-line-height);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
-  background: var(--md-sys-color-surface);
+  background: var(--glass-2);
   color: var(--md-sys-color-on-surface);
 }
 .seg-btn:last-child { border-right: none; }
 .seg-btn.active {
-  background: var(--md-sys-color-secondary-container);
+  background: var(--glass-3);
   color: var(--md-sys-color-on-secondary-container);
 }
 
@@ -298,13 +297,13 @@ body { margin: 0; }
   font-size: var(--md-sys-typescale-label-large-size);
   line-height: var(--md-sys-typescale-label-large-line-height);
   letter-spacing: var(--md-sys-typescale-label-large-tracking);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  background: var(--md-sys-color-surface);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-2);
   color: var(--md-sys-color-on-surface-variant);
 }
 .card-btn.active {
   border: 2px solid var(--md-sys-color-primary);
-  background: var(--md-sys-color-secondary-container);
+  background: var(--glass-3);
   color: var(--md-sys-color-on-secondary-container);
 }
 .card-icon {
@@ -350,7 +349,8 @@ body { margin: 0; }
   justify-content: space-between;
   align-items: center;
   margin: 16px 0 0;
-  background: var(--md-sys-color-primary-container);
+  background: var(--glass-result);
+  box-shadow: var(--glass-lift);
   border-radius: var(--md-sys-shape-corner-medium);
   padding: 12px 16px;
 }
@@ -392,7 +392,8 @@ body { margin: 0; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: var(--md-sys-color-primary-container);
+  background: var(--glass-result);
+  box-shadow: var(--glass-lift);
   border-radius: var(--md-sys-shape-corner-medium);
   padding: 16px 16px;
 }
@@ -426,4 +427,94 @@ body { margin: 0; }
   line-height: var(--md-sys-typescale-title-medium-line-height);
   letter-spacing: var(--md-sys-typescale-title-medium-tracking);
   color: var(--md-sys-color-on-primary-container);
+}
+
+/* Layered glass over a full-screen photo.
+   1 = panel, 2 = control resting on a panel, 3 = selected, result = computed value */
+.md3-root {
+  --heat: 0.6;
+  --md-sys-color-primary: var(--accent, #8B5A2B);
+  --md-sys-color-on-surface-variant: #43382C;
+  --md-sys-color-outline: #6E6056;
+  --md-sys-shape-corner-extra-large: 28px;
+  --glass-1: radial-gradient(120% 320px at 0 0, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%), rgba(255, 244, 230, 0.74);
+  --glass-2: rgba(255, 255, 255, 0.4);
+  --glass-3: linear-gradient(160deg, rgba(255, 232, 200, 0.95), rgba(255, 205, 148, 0.82));
+  --glass-result: linear-gradient(160deg, rgba(255, 226, 184, 0.92), rgba(255, 198, 128, 0.72));
+  --glass-sheet: rgba(255, 238, 216, 0.42);
+  --glass-edge: rgba(255, 255, 255, 0.72);
+  --glass-line: rgba(84, 52, 22, 0.24);
+  --glass-shadow: 0 24px 48px rgba(43, 18, 4, 0.36), 0 4px 12px rgba(43, 18, 4, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-lift: 0 4px 12px rgba(84, 42, 10, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --scrim: linear-gradient(180deg, rgba(38, 17, 5, 0.12), rgba(38, 17, 5, 0.36));
+}
+@media (prefers-color-scheme: dark) {
+  .md3-root {
+    --md-sys-color-primary: color-mix(in oklab, var(--accent, #8B5A2B) 40%, #FFD3A3);
+    --md-sys-color-on-surface-variant: #DCCDBD;
+    --md-sys-color-outline: #B3A495;
+    --glass-1: radial-gradient(120% 320px at 0 0, rgba(255, 196, 130, 0.14), rgba(255, 196, 130, 0) 70%), rgba(30, 17, 9, 0.76);
+    --glass-2: rgba(255, 232, 206, 0.08);
+    --glass-3: linear-gradient(160deg, rgba(255, 190, 120, 0.34), rgba(255, 170, 90, 0.2));
+    --glass-result: linear-gradient(160deg, rgba(255, 184, 110, 0.28), rgba(255, 160, 80, 0.16));
+    --glass-sheet: rgba(48, 27, 13, 0.56);
+    --glass-edge: rgba(255, 226, 190, 0.24);
+    --glass-line: rgba(255, 226, 190, 0.2);
+    --glass-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 232, 206, 0.24);
+    --glass-lift: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 232, 206, 0.16);
+    --scrim: linear-gradient(180deg, rgba(18, 8, 2, 0.44), rgba(18, 8, 2, 0.68));
+  }
+}
+
+.md3-root { position: relative; isolation: isolate; background: #2B1608; }
+.photo, .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 28% 24%; }
+.photo::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
+
+/* Warm light from the photo's own light side; --heat follows the oven temperature */
+.ambient::before, .ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  transition: opacity 900ms var(--md-sys-motion-easing-standard);
+}
+.ambient::before {
+  background: radial-gradient(80% 64% at 8% 0, rgba(255, 196, 112, 0.72), rgba(255, 150, 60, 0) 72%);
+  opacity: calc(0.32 + 0.48 * var(--heat));
+}
+.ambient::after {
+  background: radial-gradient(72% 56% at 96% 100%, rgba(255, 104, 32, 0.56), rgba(255, 72, 12, 0) 72%);
+  opacity: calc(0.88 * var(--heat));
+}
+
+.glass {
+  position: relative;
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  box-shadow: var(--glass-shadow);
+}
+.glass-stack::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: -9px;
+  height: 8px;
+  border: 1px solid var(--glass-edge);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--glass-sheet);
+  pointer-events: none;
+}
+.md3-root option { background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--md-sys-color-surface) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--md-sys-color-surface) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient::before, .ambient::after { transition: none; }
 }
