@@ -166,21 +166,21 @@ body { margin: 0; background: #F4F5F5; }
 .unit-input { appearance: textfield; -moz-appearance: textfield; }
 .unit-input::-webkit-inner-spin-button, .unit-input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 
-/* Material 3 slider: bar handle with a gap either side and a dot at the maximum.
-   The handle is drawn 4px wide inside a 20px grab area and narrows while held */
+/* Slider: slim track and a round handle with a halo while hovered or held */
 .md3-slider {
-  --slider-at: calc((100% - 18px) * var(--range-progress, 50) / 100);
-  --slider-track:
-    radial-gradient(circle calc(min(2, 100 - var(--range-progress, 50)) * 1px) at calc(100% - 8px) 50%, var(--md-sys-color-primary) 100%, transparent 100%),
-    linear-gradient(to right, var(--md-sys-color-primary) var(--slider-at), transparent var(--slider-at), transparent calc(var(--slider-at) + 18px), var(--md-sys-color-secondary-container) calc(var(--slider-at) + 18px));
-  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 8px 0 0; background: transparent; cursor: pointer; border-radius: var(--md-sys-shape-corner-small);
+  --slider-at: calc(14px + (100% - 28px) * var(--range-progress, 50) / 100);
+  -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; background: transparent; cursor: pointer; border-radius: var(--md-sys-shape-corner-full);
 }
-.md3-slider::-webkit-slider-runnable-track { height: 16px; border-radius: var(--md-sys-shape-corner-small); background: var(--slider-track); }
-.md3-slider::-moz-range-track { height: 16px; border-radius: var(--md-sys-shape-corner-small); background: var(--slider-track); }
-.md3-slider::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -14px; box-sizing: border-box; width: 20px; height: 44px; border: solid transparent; border-width: 0 8px; border-radius: 10px / 2px; background: var(--md-sys-color-primary); background-clip: padding-box; }
-.md3-slider::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 44px; border: solid transparent; border-width: 0 8px; border-radius: 10px / 2px; background: var(--md-sys-color-primary); background-clip: padding-box; }
-.md3-slider:active::-webkit-slider-thumb { border-width: 0 9px; }
-.md3-slider:active::-moz-range-thumb { border-width: 0 9px; }
+.md3-slider::-webkit-slider-runnable-track { height: 8px; border-radius: var(--md-sys-shape-corner-extra-small); background: linear-gradient(to right, var(--md-sys-color-primary) var(--slider-at), var(--md-sys-color-outline-variant) var(--slider-at)); }
+.md3-slider::-moz-range-track { height: 8px; border-radius: var(--md-sys-shape-corner-extra-small); background: linear-gradient(to right, var(--md-sys-color-primary) var(--slider-at), var(--md-sys-color-outline-variant) var(--slider-at)); }
+.md3-slider::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -10px; box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--md-sys-color-primary); border-radius: 50%; background: var(--md-sys-color-surface-container-lowest); }
+.md3-slider::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--md-sys-color-primary); border-radius: 50%; background: var(--md-sys-color-surface-container-lowest); }
+@media (hover: hover) {
+.md3-slider:hover::-webkit-slider-thumb { box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+.md3-slider:hover::-moz-range-thumb { box-shadow: 0 0 0 8px color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent); }
+}
+.md3-slider:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
+.md3-slider:active::-moz-range-thumb { box-shadow: 0 0 0 10px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
 
 /* Tabs: one highlight slides to the chosen tab, and the text fades with it */
 @supports selector(:has(*)) {
