@@ -12,21 +12,18 @@ function fmtGrams(g) {
 
 var BAKE_INFO = {
   '0.45': {
-    heat: 1,
     ovenLabel: '240–250°C (465–480°F)',
     timeLabel: '15–18 min',
     steel: 'recommended',
     steelNote: 'Recommended — preheat it 45–60 min on the lowest rack, then set the pan directly on it. The stored heat crisps this thin base fast, before the crumb dries out.'
   },
   '0.55': {
-    heat: 0.6,
     ovenLabel: '220–230°C (425–450°F)',
     timeLabel: '20–25 min',
     steel: 'recommended',
     steelNote: 'Recommended — preheat on the lowest rack for 30–45 min. It evens out hot spots in most home ovens and firms up the bottom crust.'
   },
   '0.70': {
-    heat: 0.2,
     ovenLabel: '200–210°C (400–410°F)',
     timeLabel: '28–35 min',
     steel: 'optional',
@@ -156,7 +153,6 @@ function render() {
   text('feedsNoun', feeds === 1 ? 'person' : 'people');
   text('perPersonLabel', perPersonGrams + ' g');
 
-  document.querySelector('.md3-root').style.setProperty('--heat', bake.heat);
   text('bakeTempLabel', bake.ovenLabel);
   text('bakeTimeLabel', bake.timeLabel);
   text('steelPillLabel', bake.steel === 'recommended' ? 'Recommended' : 'Optional');
