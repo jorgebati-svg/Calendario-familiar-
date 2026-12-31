@@ -3,9 +3,8 @@
 const settingsOf = ctx => ctx.settings ?? Object.fromEntries(Object.entries(widget.settings).map(([key, s]) => [key, s.default]));
 
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" };
-const P = (light, dark) => ({ light, dark });
-const GROUND = P("#FFFFFF", "#1B1D1F"), TRAY = P("#D9DDDC", "#3E4246"), INK = P("#16181A", "#ECEEEF"), GRAY = P("#4A4E52", "#B9BDC1");
-const ORANGE = P("#FF7A1A", "#FF8A3D"), ON_ORANGE = "#16181A";
+// Always dark, whatever the iPhone is set to
+const GROUND = "#1B1D1F", TRAY = "#3E4246", INK = "#ECEEEF", GRAY = "#B9BDC1", ORANGE = "#FF8A3D", ON_ORANGE = "#16181A";
 
 // Baker's percentages
 const WATER = 78, SALT = 2.2, OIL = 5, LOAD = 0.55;
