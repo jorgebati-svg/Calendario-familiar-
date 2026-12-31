@@ -158,6 +158,9 @@ function render() {
   result('yeastLabel', yeast + '%');
   result('yeastWLabel', fmtGrams(yeastW));
 
+  el.startOver.hidden = !undo && isDefault();
+  text('startOver', undo ? 'Undo' : 'Start over');
+
   el.showPerPan.hidden = !perPan;
   text('perPanLabel', fmtGrams(total / panCount));
   text('panCountLabel', panCount);
@@ -176,12 +179,68 @@ function render() {
 // The pan size is checked when you leave the field, not while you type
 var panChecked = false;
 
-function set(key, value, tap) {
-  state[key] = value;
+var DEFAULTS = {
+  flourWeight: '500',
+  panShape: 'rect',
+  panLength: '33',
+  panWidth: '23',
+  panDiameter: '30',
+  panCount: '1',
+  doughStyle: '0.55',
+  peopleCount: '6',
+  servingStyle: '150',
+  yeast: '1'
+};
+var undo = null;
+function isDefault() { return Object.keys(DEFAULTS).every(function (key) { return state[key] === DEFAULTS[key]; }); }
+
+// The last recipe is kept in this browser only
+var STORE = 'focaccia-recipe';
+function save() {
+  var kept = { basis: state.basis };
+  Object.keys(DEFAULTS).forEach(function (key) { kept[key] = state[key]; });
+  try { localStorage.setItem(STORE, JSON.stringify(kept)); } catch (e) { /* storage is off: carry on without it */ }
+}
+function oneOf(list) { return function (v) { return list.indexOf(v) >= 0; }; }
+function between(min, max) { return function (v) { return Number(v) >= min && Number(v) <= max; }; }
+var VALID = {
+  basis: oneOf(['flour', 'pan', 'people']),
+  flourWeight: between(100, 2000),
+  panShape: oneOf(['rect', 'round']),
+  panLength: between(0.1, 1000),
+  panWidth: between(0.1, 1000),
+  panDiameter: between(0.1, 1000),
+  panCount: between(1, 6),
+  doughStyle: oneOf(['0.45', '0.55', '0.70']),
+  peopleCount: between(1, 20),
+  servingStyle: oneOf(['90', '150', '250']),
+  yeast: oneOf(['1', '1.2', '0.5', '0.2'])
+};
+function restore() {
+  var kept = null;
+  try { kept = JSON.parse(localStorage.getItem(STORE)); } catch (e) { /* unreadable: use the defaults */ }
+  if (!kept || typeof kept !== 'object') return;
+  Object.keys(VALID).forEach(function (key) {
+    if (typeof kept[key] === 'string' && VALID[key](kept[key])) state[key] = kept[key];
+  });
+}
+
+function fillFields() {
+  ['panLength', 'panWidth', 'panDiameter'].forEach(function (key) { el[key + 'Input'].value = state[key]; });
+  ['servingStyle', 'doughStyle'].forEach(function (key) { el[key + 'Select'].value = state[key]; });
+}
+
+function apply(patch, tap) {
+  Object.assign(state, patch);
   tapping = !!tap;
   if (tap) taps += 1;
   render();
   tapping = false;
+  save();
+}
+function set(key, value, tap) {
+  if (key !== 'basis') undo = null;
+  apply({ [key]: value }, tap);
 }
 function onInput(id, key, tap) { el[id].addEventListener('input', function (e) { set(key, e.target.value, tap); }); }
 function onPick(id, key, value) { el[id].addEventListener('click', function () { set(key, value, key !== 'basis'); }); }
@@ -208,10 +267,22 @@ onPreset('presetSameDay', '1.2');
 onPreset('presetOvernight', '0.5');
 onPreset('presetColdRetard', '0.2');
 
+// Resets the values but keeps the current tab; the same button then undoes it
+el.startOver.addEventListener('click', function () {
+  var next = undo || DEFAULTS;
+  var last = {};
+  Object.keys(DEFAULTS).forEach(function (key) { last[key] = state[key]; });
+  undo = undo ? null : last;
+  apply(next, true);
+  fillFields();
+});
+
 el.goRecipe.addEventListener('click', function () {
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   el.recipe.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
   el.recipe.focus({ preventScroll: true });
 });
 
+restore();
+fillFields();
 render();
