@@ -68,7 +68,7 @@ function slide(key, value, label) {
   input.value = value;
   input.setAttribute('aria-valuetext', label);
   text(key + 'Value', label);
-  input.style.setProperty('--range-progress', ((value - input.min) / (input.max - input.min)) * 100 + '%');
+  input.style.setProperty('--range-progress', ((value - input.min) / (input.max - input.min)) * 100);
 }
 
 function render() {
