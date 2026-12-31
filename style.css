@@ -43,6 +43,11 @@ body { margin: 0; }
   --md-sys-typescale-title-medium-line-height: 1.5rem;
   --md-sys-typescale-title-medium-tracking: 0.009375rem;
 
+  --md-sys-typescale-title-large-weight: 500;
+  --md-sys-typescale-title-large-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-large-tracking: 0;
+
   --md-sys-typescale-body-large-weight: 400;
   --md-sys-typescale-body-large-size: 1rem;
   --md-sys-typescale-body-large-line-height: 1.5rem;
@@ -342,8 +347,8 @@ body { margin: 0; }
 }
 .callout strong {
   color: var(--md-sys-color-on-primary-container);
-  font-weight: var(--md-sys-typescale-title-medium-weight);
-  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-large-weight);
+  font-size: var(--md-sys-typescale-title-large-size);
   font-variant-numeric: tabular-nums;
 }
 
