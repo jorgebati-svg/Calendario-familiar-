@@ -5,25 +5,25 @@ body { margin: 0; }
 }
 
 .md3-root {
-  /* Color tokens — MD3 baseline, light scheme (baked-crust brown seed) */
-  --md-sys-color-primary: #8B5A2B;
+  /* Color tokens — MD3 baseline, light scheme (rosemary green seed) */
+  --md-sys-color-primary: #3E6128;
   --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #FFDDB3;
-  --md-sys-color-on-primary-container: #2B1700;
-  --md-sys-color-secondary: #6F5B4A;
+  --md-sys-color-primary-container: #FFF0A8;
+  --md-sys-color-on-primary-container: #2B2700;
+  --md-sys-color-secondary: #55624A;
   --md-sys-color-on-secondary: #FFFFFF;
-  --md-sys-color-secondary-container: #F3DDC9;
-  --md-sys-color-on-secondary-container: #271907;
-  --md-sys-color-surface: #FFF8F3;
-  --md-sys-color-on-surface: #1F1B16;
-  --md-sys-color-on-surface-variant: #4F4539;
+  --md-sys-color-secondary-container: #DCEBC4;
+  --md-sys-color-on-secondary-container: #17240B;
+  --md-sys-color-surface: #FAFCF5;
+  --md-sys-color-on-surface: #191D16;
+  --md-sys-color-on-surface-variant: #3C4537;
   --md-sys-color-surface-container-lowest: #FFFFFF;
-  --md-sys-color-surface-container-low: #FAF1E7;
-  --md-sys-color-surface-container: #F5ECE1;
-  --md-sys-color-surface-container-high: #EFE6DB;
-  --md-sys-color-surface-container-highest: #E9E0D5;
-  --md-sys-color-outline: #81746A;
-  --md-sys-color-outline-variant: #D3C4B4;
+  --md-sys-color-surface-container-low: #F4F7EE;
+  --md-sys-color-surface-container: #EEF2E7;
+  --md-sys-color-surface-container-high: #E8EDE0;
+  --md-sys-color-surface-container-highest: #E2E8D9;
+  --md-sys-color-outline: #66705E;
+  --md-sys-color-outline-variant: #C5CDBA;
 
   /* Shape tokens */
   --md-sys-shape-corner-extra-small: 4px;
@@ -90,24 +90,24 @@ body { margin: 0; }
 
 @media (prefers-color-scheme: dark) {
   .md3-root {
-    --md-sys-color-primary: #FFB77C;
-    --md-sys-color-on-primary: #4A2800;
-    --md-sys-color-primary-container: #6B3E00;
-    --md-sys-color-on-primary-container: #FFDDB3;
-    --md-sys-color-secondary: #DBC0A9;
-    --md-sys-color-on-secondary: #3F2E1F;
-    --md-sys-color-secondary-container: #574232;
-    --md-sys-color-on-secondary-container: #F3DDC9;
-    --md-sys-color-surface: #17130F;
-    --md-sys-color-on-surface: #EAE1D9;
-    --md-sys-color-on-surface-variant: #D3C4B4;
-    --md-sys-color-surface-container-lowest: #120E0A;
-    --md-sys-color-surface-container-low: #1F1B16;
-    --md-sys-color-surface-container: #241F19;
-    --md-sys-color-surface-container-high: #2E2822;
-    --md-sys-color-surface-container-highest: #39322C;
-    --md-sys-color-outline: #9C8F82;
-    --md-sys-color-outline-variant: #4F4539;
+    --md-sys-color-primary: #B4D68F;
+    --md-sys-color-on-primary: #1A2C0A;
+    --md-sys-color-primary-container: #4E4800;
+    --md-sys-color-on-primary-container: #FBEFAE;
+    --md-sys-color-secondary: #BDCBAE;
+    --md-sys-color-on-secondary: #28331E;
+    --md-sys-color-secondary-container: #3D4A33;
+    --md-sys-color-on-secondary-container: #E6F3D3;
+    --md-sys-color-surface: #11140F;
+    --md-sys-color-on-surface: #E4E9DC;
+    --md-sys-color-on-surface-variant: #CCD5C0;
+    --md-sys-color-surface-container-lowest: #0C0F0A;
+    --md-sys-color-surface-container-low: #191D16;
+    --md-sys-color-surface-container: #1D211A;
+    --md-sys-color-surface-container-high: #282C24;
+    --md-sys-color-surface-container-highest: #33372E;
+    --md-sys-color-outline: #9CA691;
+    --md-sys-color-outline-variant: #434A3C;
   }
 }
 
@@ -433,40 +433,36 @@ body { margin: 0; }
    1 = panel, 2 = control resting on a panel, 3 = selected, result = computed value */
 .md3-root {
   --heat: 0.6;
-  --md-sys-color-primary: var(--accent, #8B5A2B);
-  --md-sys-color-on-surface-variant: #43382C;
-  --md-sys-color-outline: #6E6056;
+  --md-sys-color-primary: var(--accent, #3E6128);
   --md-sys-shape-corner-extra-large: 28px;
-  --glass-1: radial-gradient(120% 320px at 0 0, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%), rgba(255, 244, 230, 0.74);
-  --glass-2: rgba(255, 255, 255, 0.4);
-  --glass-3: linear-gradient(160deg, rgba(255, 232, 200, 0.95), rgba(255, 205, 148, 0.82));
-  --glass-result: linear-gradient(160deg, rgba(255, 226, 184, 0.92), rgba(255, 198, 128, 0.72));
-  --glass-sheet: rgba(255, 238, 216, 0.42);
+  --glass-1: radial-gradient(120% 320px at 0 0, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%), rgba(250, 253, 247, 0.76);
+  --glass-2: rgba(255, 255, 255, 0.52);
+  --glass-3: linear-gradient(160deg, rgba(230, 243, 208, 0.96), rgba(198, 224, 158, 0.86));
+  --glass-result: linear-gradient(160deg, rgba(255, 246, 190, 0.94), rgba(252, 230, 128, 0.8));
+  --glass-sheet: rgba(248, 253, 240, 0.48);
   --glass-edge: rgba(255, 255, 255, 0.72);
-  --glass-line: rgba(84, 52, 22, 0.24);
-  --glass-shadow: 0 24px 48px rgba(43, 18, 4, 0.36), 0 4px 12px rgba(43, 18, 4, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --glass-lift: 0 4px 12px rgba(84, 42, 10, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.72);
-  --scrim: linear-gradient(180deg, rgba(38, 17, 5, 0.12), rgba(38, 17, 5, 0.36));
+  --glass-line: rgba(38, 52, 28, 0.2);
+  --glass-shadow: 0 24px 48px rgba(22, 32, 14, 0.32), 0 4px 12px rgba(22, 32, 14, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --glass-lift: 0 4px 12px rgba(38, 52, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+  --scrim: linear-gradient(180deg, rgba(20, 28, 12, 0), rgba(20, 28, 12, 0.2));
 }
 @media (prefers-color-scheme: dark) {
   .md3-root {
-    --md-sys-color-primary: color-mix(in oklab, var(--accent, #8B5A2B) 40%, #FFD3A3);
-    --md-sys-color-on-surface-variant: #DCCDBD;
-    --md-sys-color-outline: #B3A495;
-    --glass-1: radial-gradient(120% 320px at 0 0, rgba(255, 196, 130, 0.14), rgba(255, 196, 130, 0) 70%), rgba(30, 17, 9, 0.76);
-    --glass-2: rgba(255, 232, 206, 0.08);
-    --glass-3: linear-gradient(160deg, rgba(255, 190, 120, 0.34), rgba(255, 170, 90, 0.2));
-    --glass-result: linear-gradient(160deg, rgba(255, 184, 110, 0.28), rgba(255, 160, 80, 0.16));
-    --glass-sheet: rgba(48, 27, 13, 0.56);
-    --glass-edge: rgba(255, 226, 190, 0.24);
-    --glass-line: rgba(255, 226, 190, 0.2);
-    --glass-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 232, 206, 0.24);
-    --glass-lift: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 232, 206, 0.16);
-    --scrim: linear-gradient(180deg, rgba(18, 8, 2, 0.44), rgba(18, 8, 2, 0.68));
+    --md-sys-color-primary: color-mix(in oklab, var(--accent, #3E6128) 32%, #D6F0B2);
+    --glass-1: radial-gradient(120% 320px at 0 0, rgba(220, 240, 190, 0.12), rgba(220, 240, 190, 0) 70%), rgba(16, 22, 13, 0.78);
+    --glass-2: rgba(236, 246, 222, 0.08);
+    --glass-3: linear-gradient(160deg, rgba(176, 216, 126, 0.32), rgba(150, 196, 100, 0.2));
+    --glass-result: linear-gradient(160deg, rgba(244, 224, 110, 0.24), rgba(232, 208, 84, 0.14));
+    --glass-sheet: rgba(28, 38, 22, 0.6);
+    --glass-edge: rgba(228, 242, 208, 0.24);
+    --glass-line: rgba(228, 242, 208, 0.2);
+    --glass-shadow: 0 24px 48px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(236, 246, 222, 0.24);
+    --glass-lift: 0 4px 12px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(236, 246, 222, 0.16);
+    --scrim: linear-gradient(180deg, rgba(8, 14, 5, 0.48), rgba(8, 14, 5, 0.7));
   }
 }
 
-.md3-root { position: relative; isolation: isolate; background: #2B1608; }
+.md3-root { position: relative; isolation: isolate; background: #5C6B3A; }
 .photo, .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 28% 24%; }
 .photo::after { content: ''; position: absolute; inset: 0; background: var(--scrim); }
@@ -480,11 +476,11 @@ body { margin: 0; }
   transition: opacity 900ms var(--md-sys-motion-easing-standard);
 }
 .ambient::before {
-  background: radial-gradient(80% 64% at 8% 0, rgba(255, 196, 112, 0.72), rgba(255, 150, 60, 0) 72%);
+  background: radial-gradient(80% 64% at 8% 0, rgba(255, 238, 168, 0.72), rgba(255, 228, 130, 0) 72%);
   opacity: calc(0.32 + 0.48 * var(--heat));
 }
 .ambient::after {
-  background: radial-gradient(72% 56% at 96% 100%, rgba(255, 104, 32, 0.56), rgba(255, 72, 12, 0) 72%);
+  background: radial-gradient(72% 56% at 96% 100%, rgba(255, 196, 40, 0.5), rgba(255, 186, 20, 0) 72%);
   opacity: calc(0.88 * var(--heat));
 }
 
