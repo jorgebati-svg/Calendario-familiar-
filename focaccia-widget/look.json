@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "personal",
+  "core": "Grams of flour, water, salt, olive oil and yeast plus total dough, for a number of people, a flour weight or pans, changed with minus and plus; proofing time sets the yeast",
+  "asked": "orange accent, white ground, clean, light and dark, no brown or beige",
+  "theme": true,
+  "build": "pushups",
+  "things": ["baking pan from above", "focaccia cut in pieces", "kitchen scale display", "flour bag label", "dimples with rosemary", "measuring jug"],
+  "ideas": [
+    {"name": "Cut pan", "body": "flat pan from above with orange focaccia pieces", "holds": "1 piece per person fed, so more people means more pieces", "detail": "no rim, no toppings, no texture", "own": false, "ground": "#FFFFFF, #16181A, #FF7A1A, #F0F2F1; dark #1B1D1F", "type": "default", "rows": "ingredient left, grams right, no lines", "fit": 5, "calm": false},
+    {"name": "Scale display", "body": "wide dark display plate with an orange pan above", "holds": "the display holds total dough in grams", "detail": "no feet, no brand, no dial", "own": false, "ground": "#F4F5F5, #26282B, #FF8A3D; dark #111214", "type": "default", "rows": "ingredient and grams in 2 columns", "fit": 4, "calm": false},
+    {"name": "Measuring jug", "body": "tall jug with stacked bands, orange for flour", "holds": "each band's height is that ingredient's share", "detail": "no handle, no glass shine", "own": false, "ground": "#FF7A1A, #16181A, #FFFFFF; dark #C84600", "type": "rounded", "rows": "labels beside each band", "fit": 3, "calm": false},
+    {"name": "Plain recipe", "body": "white card, one orange round stepper button", "holds": "big grams number leads, share bar below", "detail": "no drawing at all", "own": false, "ground": "#FFFFFF, #16181A, #4A4E52, #FF7A1A; dark #1B1D1F", "type": "default", "rows": "name in gray, grams in ink", "fit": 4, "calm": true}
+  ]
+}

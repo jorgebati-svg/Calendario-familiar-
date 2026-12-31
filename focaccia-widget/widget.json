@@ -1,0 +1,19 @@
+{"skill": "97be1c24.b39e192b", "harness": "1.1", 
+  "name": "Focaccia Calculator",
+  "prompt": "Create a widget for my phone with the focaccia calculator",
+  "look": {
+    "level": 3,
+    "style": "Cut pan",
+    "idea": "How much of each ingredient the focaccia needs",
+    "hero": "Total dough in grams, over a pan cut into 1 piece per person",
+    "archetype": "number",
+    "palette": "white, near-black, orange, neutral grays",
+    "type": "default, 34 bold hero, 28 in small"
+  },
+  "hosts": [],
+  "location": false,
+  "settings": [],
+  "input": true,
+  "connector": null,
+  "updates": []
+}
