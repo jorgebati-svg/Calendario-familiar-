@@ -276,6 +276,28 @@ el.startOver.addEventListener('click', function () {
   fillFields();
 });
 
+// Dark mode follows the device until the switch is used, and again once it matches the device
+var THEME = 'focaccia-theme';
+var root = document.getElementById('root');
+var device = window.matchMedia('(prefers-color-scheme: dark)');
+function isDark() {
+  var chosen = root.getAttribute('data-theme');
+  return chosen ? chosen === 'dark' : device.matches;
+}
+function showTheme() {
+  el.toggleTheme.setAttribute('aria-pressed', String(isDark()));
+  document.querySelector('meta[name="theme-color"]').content = isDark() ? '#111214' : '#F4F5F5';
+}
+el.toggleTheme.addEventListener('click', function () {
+  var dark = !isDark();
+  var chosen = dark === device.matches ? null : dark ? 'dark' : 'light';
+  if (chosen) root.setAttribute('data-theme', chosen); else root.removeAttribute('data-theme');
+  try { if (chosen) localStorage.setItem(THEME, chosen); else localStorage.removeItem(THEME); } catch (e) { /* storage is off: carry on without it */ }
+  showTheme();
+});
+if (device.addEventListener) device.addEventListener('change', showTheme);
+showTheme();
+
 restore();
 fillFields();
 render();
