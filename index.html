@@ -50,8 +50,8 @@
   <div style="max-width: 720px; margin: 0 auto; padding: 28px 20px 64px;">
 
     <header style="display: flex; align-items: flex-start; gap: 16px; padding-bottom: 24px;">
-      <div style="width: 73px; height: 73px; flex: none; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-primary-container); display: flex; align-items: center; justify-content: center">
-        <svg style="width: 39px; height: 39px; flex: none; fill: none; stroke: var(--md-sys-color-on-primary-container); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round" aria-hidden="true"><use href="#i-wheat"></use></svg>
+      <div style="width: 72px; height: 72px; flex: none; border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-primary-container); display: flex; align-items: center; justify-content: center">
+        <svg style="width: 40px; height: 40px; flex: none; fill: none; stroke: var(--md-sys-color-on-primary-container); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round" aria-hidden="true"><use href="#i-wheat"></use></svg>
       </div>
       <div>
         <h1 style="font-family: 'Roboto', sans-serif; font-weight: 500; font-size: var(--md-sys-typescale-headline-small-size); line-height: var(--md-sys-typescale-headline-small-line-height); letter-spacing: var(--md-sys-typescale-headline-small-tracking); margin: 0 0 4px; color: var(--md-sys-color-on-surface);">Jorge's Focaccia Calculator&nbsp;</h1>
@@ -62,7 +62,7 @@
     <main style="display: flex; flex-direction: column; gap: 16px;">
 
       <section style="background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); padding: 20px;">
-        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 10px; margin: 0 0 16px; color: var(--md-sys-color-on-surface);">
+        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--md-sys-color-on-surface);">
           <svg style="width: 24px; height: 24px; flex: none; fill: none; stroke: var(--md-sys-color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-wheat"></use></svg>
           Size your dough
         </h2>
@@ -74,7 +74,7 @@
         </div>
 
         <div id="sectionFlour">
-          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 6px; color: var(--md-sys-color-on-surface);">FLOUR WEIGHT <br><span style="font-weight: var(--md-sys-typescale-body-small-weight); color: var(--md-sys-color-on-surface-variant);">The base for every percentage below</span></label>
+          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 8px; color: var(--md-sys-color-on-surface);">FLOUR WEIGHT <br><span style="font-weight: var(--md-sys-typescale-body-small-weight); color: var(--md-sys-color-on-surface-variant);">The base for every percentage below</span></label>
           <div style="display: flex; align-items: center; justify-content: space-between; margin: 8px 0 4px;">
             <span style="color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">Amount</span>
             <strong id="flourWeightValue" style="color: var(--md-sys-color-on-surface); font-weight: 500; font-size: var(--md-sys-typescale-headline-small-size); font-variant-numeric: tabular-nums;">500 g</strong>
@@ -83,7 +83,7 @@
         </div>
 
         <div id="sectionPan" style="display: none;">
-          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 6px; color: var(--md-sys-color-on-surface);">PAN SHAPE</label>
+          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 8px; color: var(--md-sys-color-on-surface);">PAN SHAPE</label>
           <div role="group" aria-label="Pan shape" class="card-group">
             <button type="button" class="md3-state card-btn active" id="btnShapeRect">
               <svg class="card-icon" aria-hidden="true"><use href="#i-shape-rect"></use></svg>
@@ -95,7 +95,7 @@
             </button>
           </div>
 
-          <div id="panRectFields" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0;">
+          <div id="panRectFields" style="display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 0;">
             <div class="unit-field" style="flex: 1; min-width: 120px;">
               <input type="number" class="unit-input" id="panLengthInput" min="0" step="0.5" value="33">
               <span class="unit-suffix">cm long</span>
@@ -106,12 +106,12 @@
             </div>
           </div>
 
-          <div id="panRoundField" class="unit-field" style="display: none; margin: 14px 0 0;">
+          <div id="panRoundField" class="unit-field" style="display: none; margin: 16px 0 0;">
             <input type="number" class="unit-input" id="panDiameterInput" min="0" step="0.5" value="30">
             <span class="unit-suffix">cm across</span>
           </div>
 
-          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 18px 0 6px; color: var(--md-sys-color-on-surface);">NUMBER OF PANS</label>
+          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 16px 0 8px; color: var(--md-sys-color-on-surface);">NUMBER OF PANS</label>
           <div style="display: flex; align-items: center; justify-content: space-between; margin: 8px 0 4px;">
             <span style="color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">Amount</span>
             <strong id="panCountValue" style="color: var(--md-sys-color-on-surface); font-weight: 500; font-size: var(--md-sys-typescale-headline-small-size); font-variant-numeric: tabular-nums;">1 pan</strong>
@@ -125,7 +125,7 @@
         </div>
 
         <div id="sectionPeople" style="display: none;">
-          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 6px; color: var(--md-sys-color-on-surface);">NUMBER OF PEOPLE</label>
+          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 0 0 8px; color: var(--md-sys-color-on-surface);">NUMBER OF PEOPLE</label>
           <div role="group" aria-label="Quick headcount presets" class="card-group">
             <button type="button" class="md3-state card-btn" id="btnPeople4">
               <svg class="card-icon card-icon-small" aria-hidden="true"><use href="#i-people"></use></svg>
@@ -147,7 +147,7 @@
           </div>
           <input type="range" class="md3-slider" id="peopleCountInput" min="1" max="20" step="1" value="6">
 
-          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 18px 0 6px; color: var(--md-sys-color-on-surface);">SERVING STYLE</label>
+          <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 16px 0 8px; color: var(--md-sys-color-on-surface);">SERVING STYLE</label>
           <select class="plain-field" id="servingStyleSelect">
             <option value="90">Snack / appetizer (~90 g pp)</option>
             <option value="150" selected>Side dish (~150 g pp)</option>
@@ -160,7 +160,7 @@
           </div>
         </div>
 
-        <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 20px 0 6px; color: var(--md-sys-color-on-surface);">STYLE &amp; THICKNESS<br><span style="font-weight: var(--md-sys-typescale-body-small-weight); color: var(--md-sys-color-on-surface-variant);">sets dough load per pan, and the oven guide below</span></label>
+        <label style="display: block; font-weight: var(--md-sys-typescale-label-large-weight); font-size: var(--md-sys-typescale-label-large-size); line-height: var(--md-sys-typescale-label-large-line-height); letter-spacing: var(--md-sys-typescale-label-large-tracking); margin: 20px 0 8px; color: var(--md-sys-color-on-surface);">STYLE &amp; THICKNESS<br><span style="font-weight: var(--md-sys-typescale-body-small-weight); color: var(--md-sys-color-on-surface-variant);">sets dough load per pan, and the oven guide below</span></label>
         <select class="plain-field" id="doughStyleSelect">
           <option value="0.45">Thin &amp; crispy (0.45 g/cm²)</option>
           <option value="0.55" selected>Classic focaccia (0.55 g/cm²)</option>
@@ -169,7 +169,7 @@
       </section>
 
       <section style="background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); padding: 20px;">
-        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 10px; margin: 0 0 14px; color: var(--md-sys-color-on-surface);">
+        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 12px; margin: 0 0 16px; color: var(--md-sys-color-on-surface);">
           <svg style="width: 24px; height: 24px; flex: none; fill: none; stroke: var(--md-sys-color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-bowl"></use></svg>
           Your recipe
         </h2>
@@ -192,36 +192,36 @@
         <table style="width: 100%; border-collapse: collapse; font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">
           <thead>
             <tr>
-              <th style="text-align: left; padding: 0 0 10px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">Ingredient</th>
-              <th style="text-align: left; padding: 0 0 10px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">%</th>
-              <th style="text-align: right; padding: 0 0 10px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">Weight</th>
+              <th style="text-align: left; padding: 0 0 8px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">Ingredient</th>
+              <th style="text-align: left; padding: 0 0 8px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">%</th>
+              <th style="text-align: right; padding: 0 0 8px; font-weight: var(--md-sys-typescale-label-small-weight); font-size: var(--md-sys-typescale-label-small-size); letter-spacing: var(--md-sys-typescale-label-small-tracking); color: var(--md-sys-color-on-surface-variant);">Weight</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 10px;" aria-hidden="true"><use href="#i-wheat"></use></svg>Flour</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);">100%</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="flourLabel">0 g</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px;" aria-hidden="true"><use href="#i-wheat"></use></svg>Flour</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);">100%</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="flourLabel">0 g</td>
             </tr>
             <tr>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 10px;" aria-hidden="true"><use href="#i-droplet"></use></svg>Water</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="hydrationLabel">78%</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="waterLabel">0 g</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px;" aria-hidden="true"><use href="#i-droplet"></use></svg>Water</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="hydrationLabel">78%</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="waterLabel">0 g</td>
             </tr>
             <tr>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 10px;" aria-hidden="true"><use href="#i-salt"></use></svg>Salt</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="saltLabel">2.2%</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="saltWLabel">0 g</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px;" aria-hidden="true"><use href="#i-salt"></use></svg>Salt</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="saltLabel">2.2%</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="saltWLabel">0 g</td>
             </tr>
             <tr>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 10px;" aria-hidden="true"><use href="#i-oil"></use></svg>Olive oil</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="oilLabel">5%</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="oilWLabel">0 g</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px;" aria-hidden="true"><use href="#i-oil"></use></svg>Olive oil</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="oilLabel">5%</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="oilWLabel">0 g</td>
             </tr>
             <tr>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 10px;" aria-hidden="true"><use href="#i-yeast"></use></svg>Instant dry yeast</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="yeastLabel">1%</td>
-              <td style="padding: 10px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="yeastWLabel">0 g</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); display: flex; align-items: center;"><svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; margin-right: 8px;" aria-hidden="true"><use href="#i-yeast"></use></svg>Instant dry yeast</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant);" id="yeastLabel">1%</td>
+              <td style="padding: 8px 0; border-top: 1px solid var(--md-sys-color-outline-variant); text-align: right; font-variant-numeric: tabular-nums;" id="yeastWLabel">0 g</td>
             </tr>
           </tbody>
           <tfoot>
@@ -233,16 +233,16 @@
           </tfoot>
         </table>
 
-        <div id="perPanRow" style="display: none; margin: 14px 0 0; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">≈ <strong style="color: var(--md-sys-color-on-surface);" id="perPanLabel">0 g</strong> per pan (<span id="panCountLabel">1</span> pans)</div>
+        <div id="perPanRow" style="display: none; margin: 16px 0 0; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">≈ <strong style="color: var(--md-sys-color-on-surface);" id="perPanLabel">0 g</strong> per pan (<span id="panCountLabel">1</span> pans)</div>
 
-        <div style="display: flex; align-items: center; gap: 10px; margin-top: 16px; background: var(--md-sys-color-primary-container); border-radius: var(--md-sys-shape-corner-medium); padding: 12px 16px; color: var(--md-sys-color-on-primary-container); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">
-          <svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-primary-container); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-people"></use></svg>
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 16px; background: var(--md-sys-color-primary-container); border-radius: var(--md-sys-shape-corner-medium); padding: 12px 16px; color: var(--md-sys-color-on-primary-container); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">
+          <svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-primary-container); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-people"></use></svg>
           <span>Feeds about <strong style="color: var(--md-sys-color-on-primary-container);" id="feedsLabel">3</strong> people <span style="color: var(--md-sys-color-on-primary-container); opacity: 0.85;">at <span id="perPersonLabel">150 g</span> dough per person</span></span>
         </div>
 
-        <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--md-sys-color-outline-variant);">
-          <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-medium-weight); font-size: var(--md-sys-typescale-title-medium-size); color: var(--md-sys-color-on-surface);">
-            <svg style="width: 18px; height: 18px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-leaf"></use></svg>
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--md-sys-color-outline-variant);">
+          <h3 style="display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-medium-weight); font-size: var(--md-sys-typescale-title-medium-size); color: var(--md-sys-color-on-surface);">
+            <svg style="width: 16px; height: 16px; flex: none; fill: none; stroke: var(--md-sys-color-on-surface-variant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-leaf"></use></svg>
             For finishing
           </h3>
           <p style="margin: 0; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">Drizzle 1–2 tbsp olive oil per pan before dimpling, then flaky salt and toppings (rosemary, cherry tomatoes, olives) to taste.</p>
@@ -250,13 +250,13 @@
       </section>
 
       <section style="background: var(--md-sys-color-surface); border: 1px solid var(--md-sys-color-outline-variant); border-radius: var(--md-sys-shape-corner-medium); padding: 20px;">
-        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 10px; margin: 0 0 4px; color: var(--md-sys-color-on-surface);">
+        <h2 style="font-family: 'Roboto', sans-serif; font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); letter-spacing: var(--md-sys-typescale-title-large-tracking); display: flex; align-items: center; gap: 12px; margin: 0 0 4px; color: var(--md-sys-color-on-surface);">
           <svg style="width: 24px; height: 24px; flex: none; fill: none; stroke: var(--md-sys-color-primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;" aria-hidden="true"><use href="#i-flame"></use></svg>
           Bake it
         </h2>
         <p style="color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-small-weight); font-size: var(--md-sys-typescale-body-small-size); margin: 4px 0 16px;">Set by the style &amp; thickness you chose above.</p>
 
-        <div style="display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; flex-direction: column; gap: 12px;">
           <div class="bake-row">
             <div class="bake-row-left">
               <svg aria-hidden="true"><use href="#i-thermometer"></use></svg>
@@ -280,9 +280,9 @@
           </div>
         </div>
 
-        <p style="margin: 14px 0 0; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-small-weight); font-size: var(--md-sys-typescale-body-small-size); line-height: 1.5;" id="steelNoteLabel">Recommended — preheat on the lowest rack for 30–45 min. It evens out hot spots in most home ovens and firms up the bottom crust.</p>
+        <p style="margin: 16px 0 0; color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-small-weight); font-size: var(--md-sys-typescale-body-small-size); line-height: 1.5;" id="steelNoteLabel">Recommended — preheat on the lowest rack for 30–45 min. It evens out hot spots in most home ovens and firms up the bottom crust.</p>
 
-        <div id="multiPanNote" style="display: none; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">Baking more than one pan at once? Rotate and swap rack positions halfway through, and add about 3–5 minutes.</div>
+        <div id="multiPanNote" style="display: none; margin: 8px 0 0; padding-top: 12px; border-top: 1px solid var(--md-sys-color-outline-variant); color: var(--md-sys-color-on-surface-variant); font-weight: var(--md-sys-typescale-body-medium-weight); font-size: var(--md-sys-typescale-body-medium-size);">Baking more than one pan at once? Rotate and swap rack positions halfway through, and add about 3–5 minutes.</div>
       </section>
 
     </main>

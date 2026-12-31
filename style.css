@@ -123,7 +123,7 @@ body { margin: 0; }
   display: flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 14px;
+  padding: 0 16px;
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-small);
   background: var(--md-sys-color-surface);
@@ -159,7 +159,7 @@ body { margin: 0; }
 .plain-field {
   width: 100%;
   min-height: 32px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border: 1px solid var(--md-sys-color-outline);
   border-radius: var(--md-sys-shape-corner-small);
   font-family: inherit;
@@ -244,7 +244,7 @@ body { margin: 0; }
 .seg-btn {
   flex: 1;
   min-height: 44px;
-  padding: 10px 8px;
+  padding: 8px 8px;
   border: none;
   border-right: 1px solid var(--md-sys-color-outline);
   cursor: pointer;
@@ -335,7 +335,7 @@ body { margin: 0; }
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   background: var(--md-sys-color-primary-container);
   border-radius: var(--md-sys-shape-corner-medium);
   padding: 12px 16px;
@@ -374,7 +374,7 @@ body { margin: 0; }
   gap: 12px;
   background: var(--md-sys-color-primary-container);
   border-radius: var(--md-sys-shape-corner-medium);
-  padding: 14px 16px;
+  padding: 16px 16px;
 }
 .bake-row-left {
   display: flex;
