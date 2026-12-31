@@ -146,7 +146,6 @@ function render() {
   slide('peopleCount', s.peopleCount, s.peopleCount + (Number(s.peopleCount) === 1 ? ' person' : ' people'));
 
   result('totalLabel', fmtGrams(total));
-  text('barTotalLabel', fmtGrams(total));
   text('yeastHint', yeast === 1 ? 'Using the standard 1% yeast' : 'Using ' + yeast + '% yeast. Tap again for the standard 1%.');
   result('flourLabel', fmtGrams(flourWeight));
   text('hydrationLabel', hydration + '%');
@@ -275,12 +274,6 @@ el.startOver.addEventListener('click', function () {
   undo = undo ? null : last;
   apply(next, true);
   fillFields();
-});
-
-el.goRecipe.addEventListener('click', function () {
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.recipe.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-  el.recipe.focus({ preventScroll: true });
 });
 
 restore();

@@ -16,10 +16,6 @@ body { margin: 0; background: #F4F5F5; }
   --md-sys-color-outline: #72777B;
   --md-sys-color-outline-variant: #DEE1E0;
   --md-sys-color-error: #B3261E;
-  --md-sys-color-shadow: #000000;
-
-  /* Depth comes from surface tone; only the bar that floats over content has a shadow */
-  --md-sys-elevation-level3: 0 1px 3px color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent), 0 4px 8px 3px color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
 
   --md-sys-state-hover: 0.08;
   --md-sys-state-focus: 0.1;
@@ -197,16 +193,6 @@ body { margin: 0; background: #F4F5F5; }
 .flash-b { animation-name: flash-b; }
 @keyframes flash-a { from { background: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); } }
 @keyframes flash-b { from { background: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); } }
-
-/* Phones: the total stays in reach while the recipe is below the fold */
-#recipe { scroll-margin-top: 16px; }
-#recipe:focus { outline: none; }
-.total-bar { position: sticky; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 1; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; margin-top: 16px; padding: 8px 24px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: var(--md-sys-elevation-level3); }
-.total-bar-value { font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); font-variant-numeric: tabular-nums; }
-.total-bar-link { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.total-bar-link svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 839.98px) { html { scroll-padding-bottom: 96px; } }
-@media (min-width: 840px) { .total-bar { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .seg::before, .seg-btn { transition: none; }
