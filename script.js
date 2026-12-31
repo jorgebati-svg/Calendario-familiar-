@@ -4,8 +4,10 @@ function toNum(v, fallback) {
 }
 
 function fmtGrams(g) {
-  if (!isFinite(g) || g < 0) return '–';
-  return Math.round(g) + ' g';
+  if (!isFinite(g) || g <= 0) return '–';
+  if (g < 0.1) return '<0.1 g';
+  // Small amounts such as yeast need a decimal: whole grams would round them away
+  return (g < 10 ? Math.round(g * 10) / 10 : Math.round(g)) + ' g';
 }
 
 var BAKE_INFO = {
@@ -54,9 +56,11 @@ document.querySelectorAll('.md3-root [id]').forEach(function (node) { el[node.id
 
 function press(id, on) { el[id].setAttribute('aria-pressed', String(on)); }
 function text(id, value) { el[id].textContent = value; }
-function fill(id, value) {
-  var input = el[id];
+function slide(key, value, label) {
+  var input = el[key + 'Input'];
   input.value = value;
+  input.setAttribute('aria-valuetext', label);
+  text(key + 'Value', label);
   input.style.setProperty('--range-progress', ((value - input.min) / (input.max - input.min)) * 100 + '%');
 }
 
@@ -70,15 +74,21 @@ function render() {
   var yeast = toNum(s.yeast, 0);
   var totalPercent = 100 + hydration + salt + oil + yeast;
 
+  var isRect = s.panShape === 'rect';
+  var lengthBad = isRect && !(toNum(s.panLength, 0) > 0);
+  var widthBad = isRect && !(toNum(s.panWidth, 0) > 0);
+  var diameterBad = !isRect && !(toNum(s.panDiameter, 0) > 0);
+  var panBad = basis === 'pan' && (lengthBad || widthBad || diameterBad);
+
   var flourWeight = 0;
   var panDough = 0;
   var peopleDough = 0;
   var panCount = Math.max(1, Math.round(toNum(s.panCount, 1)));
 
   if (basis === 'pan') {
-    var area = s.panShape === 'round'
-      ? Math.PI * Math.pow(toNum(s.panDiameter, 0) / 2, 2)
-      : toNum(s.panLength, 0) * toNum(s.panWidth, 0);
+    var area = panBad ? 0 : isRect
+      ? toNum(s.panLength, 0) * toNum(s.panWidth, 0)
+      : Math.PI * Math.pow(toNum(s.panDiameter, 0) / 2, 2);
     var load = parseFloat(s.doughStyle) || 0.55;
     panDough = area * load * panCount;
     flourWeight = totalPercent > 0 ? (panDough / totalPercent) * 100 : 0;
@@ -101,7 +111,7 @@ function render() {
   var feeds = Math.max(1, Math.round(total / perPersonGrams));
 
   var bake = BAKE_INFO[s.doughStyle] || BAKE_INFO['0.55'];
-  var perPan = basis === 'pan' && panCount > 1;
+  var perPan = basis === 'pan' && panCount > 1 && !panBad;
 
   ['Flour', 'Pan', 'People'].forEach(function (name) {
     var on = basis === name.toLowerCase();
@@ -109,23 +119,23 @@ function render() {
     el['is' + name].hidden = !on;
   });
 
-  var isRect = s.panShape === 'rect';
   press('pickRectShape', isRect);
   press('pickRoundShape', !isRect);
   el.rectFields.hidden = !isRect;
   el.roundField.hidden = isRect;
+  el.showPanError.hidden = !panBad;
+  el.panLengthInput.setAttribute('aria-invalid', String(lengthBad));
+  el.panWidthInput.setAttribute('aria-invalid', String(widthBad));
+  el.panDiameterInput.setAttribute('aria-invalid', String(diameterBad));
 
   ['4', '6', '8'].forEach(function (n) { press('pickPeople' + n, s.peopleCount === n); });
   press('presetSameDay', s.yeast === '1.2');
   press('presetOvernight', s.yeast === '0.5');
   press('presetColdRetard', s.yeast === '0.2');
 
-  fill('flourWeightInput', s.flourWeight);
-  fill('panCountInput', panCount);
-  fill('peopleCountInput', s.peopleCount);
-  text('flourWeightValue', s.flourWeight + ' g');
-  text('panCountValue', panCount + (panCount === 1 ? ' pan' : ' pans'));
-  text('peopleCountValue', s.peopleCount + ' people');
+  slide('flourWeight', s.flourWeight, s.flourWeight + ' g');
+  slide('panCount', panCount, panCount + (panCount === 1 ? ' pan' : ' pans'));
+  slide('peopleCount', s.peopleCount, s.peopleCount + (Number(s.peopleCount) === 1 ? ' person' : ' people'));
 
   text('totalLabel', fmtGrams(total));
   text('flourLabel', fmtGrams(flourWeight));
@@ -141,7 +151,9 @@ function render() {
   el.showPerPan.hidden = !perPan;
   text('perPanLabel', fmtGrams(total / panCount));
   text('panCountLabel', panCount);
+  el.showFeeds.hidden = !(total > 0);
   text('feedsLabel', feeds);
+  text('feedsNoun', feeds === 1 ? 'person' : 'people');
   text('perPersonLabel', perPersonGrams + ' g');
 
   document.querySelector('.md3-root').style.setProperty('--heat', bake.heat);
