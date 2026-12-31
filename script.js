@@ -53,6 +53,16 @@ document.querySelectorAll('.md3-root [id]').forEach(function (node) { el[node.id
 
 function press(id, on) { el[id].setAttribute('aria-pressed', String(on)); }
 function text(id, value) { el[id].textContent = value; }
+
+// A tap, not a drag, lights up the results it changed
+var tapping = false;
+var taps = 0;
+function result(id, value) {
+  var changed = tapping && el[id].textContent !== value;
+  el[id].textContent = value;
+  el[id].className = changed ? (taps % 2 ? 'flash-a' : 'flash-b') : '';
+}
+
 function slide(key, value, label) {
   var input = el[key + 'Input'];
   input.value = value;
@@ -120,10 +130,11 @@ function render() {
   press('pickRoundShape', !isRect);
   el.rectFields.hidden = !isRect;
   el.roundField.hidden = isRect;
-  el.showPanError.hidden = !panBad;
-  el.panLengthInput.setAttribute('aria-invalid', String(lengthBad));
-  el.panWidthInput.setAttribute('aria-invalid', String(widthBad));
-  el.panDiameterInput.setAttribute('aria-invalid', String(diameterBad));
+  var showBad = panBad && panChecked;
+  el.showPanError.hidden = !showBad;
+  el.panLengthInput.setAttribute('aria-invalid', String(lengthBad && showBad));
+  el.panWidthInput.setAttribute('aria-invalid', String(widthBad && showBad));
+  el.panDiameterInput.setAttribute('aria-invalid', String(diameterBad && showBad));
 
   ['4', '6', '8'].forEach(function (n) { press('pickPeople' + n, s.peopleCount === n); });
   press('presetSameDay', s.yeast === '1.2');
@@ -134,16 +145,18 @@ function render() {
   slide('panCount', panCount, panCount + (panCount === 1 ? ' pan' : ' pans'));
   slide('peopleCount', s.peopleCount, s.peopleCount + (Number(s.peopleCount) === 1 ? ' person' : ' people'));
 
-  text('totalLabel', fmtGrams(total));
-  text('flourLabel', fmtGrams(flourWeight));
+  result('totalLabel', fmtGrams(total));
+  text('barTotalLabel', fmtGrams(total));
+  text('yeastHint', yeast === 1 ? 'Using the standard 1% yeast' : 'Using ' + yeast + '% yeast. Tap again for the standard 1%.');
+  result('flourLabel', fmtGrams(flourWeight));
   text('hydrationLabel', hydration + '%');
-  text('waterLabel', fmtGrams(water));
+  result('waterLabel', fmtGrams(water));
   text('saltLabel', salt + '%');
-  text('saltWLabel', fmtGrams(saltW));
+  result('saltWLabel', fmtGrams(saltW));
   text('oilLabel', oil + '%');
-  text('oilWLabel', fmtGrams(oilW));
-  text('yeastLabel', yeast + '%');
-  text('yeastWLabel', fmtGrams(yeastW));
+  result('oilWLabel', fmtGrams(oilW));
+  result('yeastLabel', yeast + '%');
+  result('yeastWLabel', fmtGrams(yeastW));
 
   el.showPerPan.hidden = !perPan;
   text('perPanLabel', fmtGrams(total / panCount));
@@ -153,20 +166,37 @@ function render() {
   text('feedsNoun', feeds === 1 ? 'person' : 'people');
   text('perPersonLabel', perPersonGrams + ' g');
 
-  text('bakeTempLabel', bake.ovenLabel);
-  text('bakeTimeLabel', bake.timeLabel);
-  text('steelPillLabel', bake.steel === 'recommended' ? 'Recommended' : 'Optional');
+  result('bakeTempLabel', bake.ovenLabel);
+  result('bakeTimeLabel', bake.timeLabel);
+  result('steelPillLabel', bake.steel === 'recommended' ? 'Recommended' : 'Optional');
   text('steelNoteLabel', bake.steelNote);
   el.showMultiPan.hidden = !perPan;
 }
 
-function set(key, value) { state[key] = value; render(); }
-function onInput(id, key) { el[id].addEventListener('input', function (e) { set(key, e.target.value); }); }
-function onPick(id, key, value) { el[id].addEventListener('click', function () { set(key, value); }); }
+// The pan size is checked when you leave the field, not while you type
+var panChecked = false;
 
-['flourWeight', 'panLength', 'panWidth', 'panDiameter', 'panCount', 'peopleCount'].forEach(function (key) { onInput(key + 'Input', key); });
-onInput('servingStyleSelect', 'servingStyle');
-onInput('doughStyleSelect', 'doughStyle');
+function set(key, value, tap) {
+  state[key] = value;
+  tapping = !!tap;
+  if (tap) taps += 1;
+  render();
+  tapping = false;
+}
+function onInput(id, key, tap) { el[id].addEventListener('input', function (e) { set(key, e.target.value, tap); }); }
+function onPick(id, key, value) { el[id].addEventListener('click', function () { set(key, value, key !== 'basis'); }); }
+// Tapping the selected preset again goes back to the standard amount
+function onPreset(id, value) { el[id].addEventListener('click', function () { set('yeast', state.yeast === value ? '1' : value, true); }); }
+
+['flourWeight', 'panCount', 'peopleCount'].forEach(function (key) { onInput(key + 'Input', key); });
+['panLength', 'panWidth', 'panDiameter'].forEach(function (key) {
+  var input = el[key + 'Input'];
+  input.addEventListener('input', function () { panChecked = false; set(key, input.value); });
+  input.addEventListener('focus', function () { input.select(); });
+  input.addEventListener('blur', function () { panChecked = true; render(); });
+});
+onInput('servingStyleSelect', 'servingStyle', true);
+onInput('doughStyleSelect', 'doughStyle', true);
 
 onPick('pickFlour', 'basis', 'flour');
 onPick('pickPan', 'basis', 'pan');
@@ -174,8 +204,14 @@ onPick('pickPeople', 'basis', 'people');
 onPick('pickRectShape', 'panShape', 'rect');
 onPick('pickRoundShape', 'panShape', 'round');
 ['4', '6', '8'].forEach(function (n) { onPick('pickPeople' + n, 'peopleCount', n); });
-onPick('presetSameDay', 'yeast', '1.2');
-onPick('presetOvernight', 'yeast', '0.5');
-onPick('presetColdRetard', 'yeast', '0.2');
+onPreset('presetSameDay', '1.2');
+onPreset('presetOvernight', '0.5');
+onPreset('presetColdRetard', '0.2');
+
+el.goRecipe.addEventListener('click', function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.recipe.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+  el.recipe.focus({ preventScroll: true });
+});
 
 render();

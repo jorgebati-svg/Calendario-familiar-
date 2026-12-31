@@ -126,7 +126,7 @@ body { margin: 0; background: #F4F5F5; }
 .unit-field:has([aria-invalid="true"]) { border-color: var(--md-sys-color-error); box-shadow: inset 0 0 0 1px var(--md-sys-color-error); }
 .md3-root select { touch-action: manipulation; }
 @media (hover: hover) {
-  .md3-root select:hover, .unit-field:hover { border-color: var(--md-sys-color-on-surface) !important; }
+  .md3-root select:hover, .unit-field:not(:has([aria-invalid="true"])):hover { border-color: var(--md-sys-color-on-surface) !important; }
   .md3-slider:hover::-webkit-slider-thumb { box-shadow: 0 0 0 8px rgba(22, 24, 26, 0.08); }
   .md3-slider:hover::-moz-range-thumb { box-shadow: 0 0 0 8px rgba(22, 24, 26, 0.08); }
 }
@@ -145,6 +145,37 @@ body { margin: 0; background: #F4F5F5; }
 .md3-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: 2px solid var(--md-sys-color-primary); border-radius: 50%; background: #FFFFFF; box-shadow: var(--lift); }
 .md3-slider::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 2px solid var(--md-sys-color-primary); border-radius: 50%; background: #FFFFFF; box-shadow: var(--lift); }
 
+/* Tabs: one highlight slides to the chosen tab, and the text fades with it */
+@supports selector(:has(*)) {
+  .seg { position: relative; }
+  .seg::before { content: ''; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 16px) / 3); border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); box-shadow: var(--lift); transition: transform 160ms var(--md-sys-motion-easing-standard); }
+  .seg:has(.seg-btn:nth-child(2)[aria-pressed="true"])::before { transform: translateX(calc(100% + 4px)); }
+  .seg:has(.seg-btn:nth-child(3)[aria-pressed="true"])::before { transform: translateX(calc(200% + 8px)); }
+  .seg-btn { transition: color 160ms var(--md-sys-motion-easing-standard); }
+  .seg-btn[aria-pressed="true"] { background: transparent; box-shadow: none; }
+}
+
+/* The slider handle answers the finger */
+.md3-slider:active::-webkit-slider-thumb { box-shadow: 0 0 0 10px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
+.md3-slider:active::-moz-range-thumb { box-shadow: 0 0 0 10px color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent); }
+
+/* Results changed by a tap light up once; two names so a second tap restarts it */
+.flash-a, .flash-b { border-radius: 4px; animation: flash-a 900ms ease-out; }
+.flash-b { animation-name: flash-b; }
+@keyframes flash-a { from { background: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); } }
+@keyframes flash-b { from { background: color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 24%, transparent); } }
+
+/* Phones: the total stays in reach while the recipe is below the fold */
+#recipe { scroll-margin-top: 16px; }
+#recipe:focus { outline: none; }
+.total-bar { position: sticky; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 1; display: flex; align-items: center; gap: 8px; width: 100%; min-height: 56px; margin-top: 16px; padding: 8px 24px; border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); box-shadow: 0 8px 24px rgba(22, 24, 26, 0.24); }
+.total-bar-value { font-weight: var(--md-sys-typescale-title-large-weight); font-size: var(--md-sys-typescale-title-large-size); line-height: var(--md-sys-typescale-title-large-line-height); font-variant-numeric: tabular-nums; }
+.total-bar-link { margin-left: auto; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 863.98px) { html { scroll-padding-bottom: 96px; } }
+@media (min-width: 864px) { .total-bar { display: none; } }
+
 @media (prefers-reduced-motion: reduce) {
+  .seg::before, .seg-btn { transition: none; }
+  .flash-a, .flash-b { animation: none; }
   .md3-state, .md3-state::after { transition: none; }
 }
